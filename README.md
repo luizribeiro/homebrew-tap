@@ -15,6 +15,7 @@ whole tap first with `brew trust luizribeiro/tap`.
 | --- | --- |
 | [clipsy](https://github.com/luizribeiro/clipsy) | Sync your clipboard across hosts |
 | [louro](https://github.com/luizribeiro/louro) | Let any coding agent act as an IRC bot |
+| [memo](https://github.com/luizribeiro/memo) | Apple Reminders TUI, CLI, MCP server, and local HTTP API (macOS) |
 
 Formulae build from the tagged source release, so the first install
 also pulls in the build toolchain (e.g. `rust`).
