@@ -24,8 +24,15 @@ jobs:
       - name: Install, test and audit every formula
         run: |
           brew trust luizribeiro/tap
+          requires_macos() {
+            brew info --formula --json=v2 "$1" | jq -e '.formulae[0].requirements | any(.name == "macos")' > /dev/null
+          }
           for file in "$(brew --repository luizribeiro/tap)"/Formula/*.rb; do
             formula="luizribeiro/tap/$(basename "$file" .rb)"
+            if [ "$RUNNER_OS" = Linux ] && requires_macos "$formula"; then
+              echo "Skipping macOS-only $formula"
+              continue
+            fi
             brew install --build-from-source "$formula"
             brew test "$formula"
             brew audit --strict --online "$formula"
