@@ -7,6 +7,11 @@ on:
         description: Formula name, e.g. clipsy
         required: true
         type: string
+      url:
+        description: Release asset URL; defaults to the calling repo's tag source tarball
+        required: false
+        type: string
+        default: ''
     secrets:
       tap-token:
         description: Token with contents:write on luizribeiro/homebrew-tap
@@ -25,7 +30,7 @@ jobs:
       - name: Update formula to ${{ github.ref_name }}
         env:
           FORMULA: ${{ inputs.formula }}
-          URL: https://github.com/${{ github.repository }}/archive/refs/tags/${{ github.ref_name }}.tar.gz
+          URL: ${{ inputs.url || format('https://github.com/{0}/archive/refs/tags/{1}.tar.gz', github.repository, github.ref_name) }}
         run: |
           sha256=$(curl -fsSL "$URL" | sha256sum | cut -d' ' -f1)
           bin/bump-formula "Formula/$FORMULA.rb" "$URL" "$sha256"
