@@ -1,8 +1,8 @@
 class Memo < Formula
   desc "Apple Reminders TUI, CLI, MCP server, and local HTTP API"
   homepage "https://github.com/luizribeiro/memo"
-  url "https://github.com/luizribeiro/memo/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "2e2a650fb6d5163ab494b71d93aafb257d5900ecbb8b8d35cadfb5cd3e255e7d"
+  url "https://github.com/luizribeiro/memo/archive/refs/tags/v0.5.0.tar.gz"
+  sha256 "606cce4142f21dfeefce5fa8fdad971f244d38d6b39975c16a920dd755a96206"
   license "MIT"
   head "https://github.com/luizribeiro/memo.git", branch: "main"
 
