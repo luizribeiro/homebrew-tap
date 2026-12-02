@@ -2,14 +2,14 @@ cask "weblounge" do
   version "0.4.0"
   sha256 "1b8dccc8562ea7e705b69f853b0115fc9281aef612efef3751145402025b5270"
 
-  url "https://github.com/luizribeiro/weblounge-client/releases/download/desktop-v#{version}/weblounge-#{version}.dmg"
+  url "https://github.com/luizribeiro/weblounge-client/releases/download/v#{version}/weblounge-#{version}.dmg"
   name "weblounge"
   desc "IRCv3 chat client"
   homepage "https://beta.weblounge.org/"
 
   livecheck do
     url :url
-    regex(/^desktop-v(\d+(?:\.\d+)+)$/i)
+    regex(/^v(\d+(?:\.\d+)+)$/i)
     strategy :github_releases
   end
 
