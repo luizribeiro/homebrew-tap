@@ -1,6 +1,6 @@
 cask "weblounge" do
-  version "0.1.3"
-  sha256 "6943ef74d5096fe52c0e0739a4967097768f967e338fe2f0e32d3ff129e66125"
+  version "0.4.0"
+  sha256 "1b8dccc8562ea7e705b69f853b0115fc9281aef612efef3751145402025b5270"
 
   url "https://github.com/luizribeiro/weblounge-client/releases/download/desktop-v#{version}/weblounge-#{version}.dmg"
   name "weblounge"
