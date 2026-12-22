@@ -14,15 +14,26 @@ class Chap < Formula
 
   def caveats
     <<~EOS
-      chap reads ~/.config/chap/chap.json. If you don't have one yet, start from
-      the bundled example:
-        mkdir -p ~/.config/chap
-        sed "s|@CHAP_HOME@|#{opt_libexec}|g" #{opt_libexec}/share/chap/chap.json.in > ~/.config/chap/chap.json
-      Then set your model provider in it: base_url, models and api_key_env.
+      Upgrading from 0.3? Keep your config and follow the migration guide.
+      https://github.com/luizribeiro/chap-releases/releases/tag/v0.4.0
 
-      Approve each plugin before its first use:
-        chap grants review <plugin>
-        chap grants approve <plugin>
+      For a fresh install, create the starter config if it is missing.
+        config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/chap"
+        config="$config_dir/chap.json"
+        if [ ! -e "$config" ] && [ ! -L "$config" ]; then
+          mkdir -p "$config_dir" &&
+            sed "s|@CHAP_HOME@|#{opt_libexec}|g" "#{opt_libexec}/share/chap/chap.json.in" > "$config"
+        fi
+
+      Set base_url in plugins.openai.settings. Replace example-model in both
+      plugins.openai.settings.models and profiles.default.model, keeping the
+      openai: prefix in the profile. Set api_key.from_env to the name of the
+      exported key variable, or remove api_key for a server that needs no key.
+
+      Run chap plugins check. Review the starter plugins' requests with
+        chap plugins allow openai
+        chap plugins allow workspace
+      Run chap plugins check again, then start chap in your project directory.
     EOS
   end
 
