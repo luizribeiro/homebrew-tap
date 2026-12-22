@@ -1,8 +1,8 @@
 class Chap < Formula
   desc "Agent harness focused on security, privacy and extensibility"
   homepage "https://github.com/luizribeiro/chap-releases"
-  url "https://github.com/luizribeiro/chap-releases/releases/download/v0.3.0/chap-0.3.0-aarch64-apple-darwin.tar.gz"
-  sha256 "7c72ecacfdf19addb91c0770dea641b925a07eecca309a115d7e28246522a744"
+  url "https://github.com/luizribeiro/chap-releases/releases/download/v0.4.0/chap-0.4.0-aarch64-apple-darwin.tar.gz"
+  sha256 "bbf082f0a642893a183e7f292777d5fe8f4cd630debbf8fbdbe3fdcd6cfdab39"
 
   depends_on arch: :arm64
   depends_on :macos
